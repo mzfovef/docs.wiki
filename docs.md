@@ -1,24 +1,27 @@
 # Docker使用指南(1) -- 镜像制作 
 
-- 	1 简介
-	-	1.1 docker用途
-	-	1.2 docker的构成
--	2 使用说明
-	-	2.1 docker安装
-	-	2.2 核心组件
-	-	2.3 基本命令
-	- 	2.4 镜像制作     
+- 	[1 简介](#1)
+	-	[1.1 docker用途](#1.1)
+	-	[1.2 docker的构成](#1.2)
+-	[2 使用说明](#2)
+	-	[2.1 docker安装](#2.1)
+	-	[2.2 核心组件](#2.2)
+	-	[2.3 基本命令](#2.3)
+		-	2.3.1 docker 常见命令清单
+		-	2.3.2 search 查看远程dockerHUP仓库以及镜像
+		-	2.3.3 pull 从远程仓库下载远程镜像
+		- 	2.3.4 images 查看已有的镜像列表
+		-	2.3.5 rmi 删除一个镜像
+		-	2.3.2 search 查看远程dockerHUP仓库以及镜像
+	- 	[2.4 镜像制作](#2.4)     
 		-	2.4.1 准备前戏
 		-	2.4.2 部署服务
 		-	2.4.3 导出镜像
-- 	3 高级应用
-	-	3.1 dockerfile 编写
+- 	[3 高级应用](#3)
+	-	[3.1 dockerfile 编写](#3.1)
 
-
-
-
-## 一、简介
-### 1.1 为什么要用 docker 
+## <h2 id="1">一、简介</h2>
+### <h3 id="1.1">1.1 为什么要用 docker </h3>
 说明：
 	docker 使用Go语言研发，2013年出现，遵循Apache 2.0协议。
 	docker 出现时为了解决生产环境中的资源动态调配，以及资源之间的隔离以及环境的通用性，docker就是类似于Vm
@@ -27,7 +30,7 @@
 用提供一个容器给其使用，动态分配每个容器的资源使用；而利用kennel级别上使用 `NameSpace`及名称空间来对各个容
 器实现环境隔离。
 
-### 1.2 docker的构成
+### <h3 id="1.2">1.2 docker的构成</h3>
 
 - Docker功能：
 	- 隔离应用
@@ -93,8 +96,8 @@
 	Target Device
 
 
-## 二. 使用说明
-### 2.1 docker安装
+## <h2 id="2">二. 使用说明</h2>
+### <h3 id="2.1">2.1 docker安装</h3>
 说明：
 ```
 	rhel6:
@@ -107,7 +110,7 @@
 - 	Docker Client: 发起docker相关的请求；
 - 	Docker Server: 容器运行的节点；
 
-### 2.2 docker核心组件
+### <h3 id="2.2">2.2 docker核心组件</h3>
 
 -	docker client : docker的客户端工具，是用户使用docker的主要接口，docker client于docker daemon通信并将结果返回给用户；
 -	docker deamon : 运行于宿主机上，Doceker守护进程，用户可通过docker client与其交互；
@@ -125,7 +128,7 @@
 		docker link :
 		docker volume 
 
-### 2.3 docker 命令
+### <h3 id="2.3">2.3 docker 命令</h3>
 #### 2.3.1 docker 常见命令清单
 
 	命令使用选项及用法：
@@ -162,7 +165,7 @@
 			push
 			search
 
-####　2.3.1 search 查看远程dockerHUP仓库以及镜像
+####　2.3.2 search 查看远程dockerHUP仓库以及镜像
 	用法：
 	# docker search  TERM
 	说明：
@@ -176,7 +179,7 @@
 	# 搜索centos7相关的镜像
 	# docker search centos:centos7
 
-####　2.3.2 pull 从远程仓库下载远程镜像
+####　2.3.3 pull 从远程仓库下载远程镜像
 	用法：
 	# docker pull [OPTIONS] NAME[:TAG|@DIGEST]
 	说明：
@@ -186,7 +189,7 @@
 	(1) 下载centos精简版最新版本
 	# docker pull centos:latest
 
-####  2.3.3 images 查看已有的镜像列表
+####  2.3.4 images 查看已有的镜像列表
 	用法：
 	# docker images [OPTIONS] [REPOSITORY[:TAG]]
 	Options:
@@ -206,7 +209,7 @@
 	(4) 只打印 image的 IMAGE ID
 	# docker images -q 
 
-### 2.3.4 run 运行一个镜像
+### 2.3.5 run 运行一个镜像
 	用法：
 	# docker run [OPTIONS] IMAGE [COMMAND] [ARG...]	
 	Optionis:
@@ -244,7 +247,7 @@
 	# docker rmi -f $(docker images -q -f dangling=true)`
 
 
-## 2.4 镜像制作
+### <h3 id="2.4">2.4 镜像制作<h3>
 
 - 步骤
 	1  	下载或制作一个精简版镜像
@@ -254,7 +257,7 @@
 
 使用镜像-例子：
 
-### 2.4.1 准备前戏
+#### 2.4.1 准备前戏
 
 1、准备一个 centos 的基础镜像
 
