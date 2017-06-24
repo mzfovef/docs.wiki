@@ -293,6 +293,7 @@
 
 ### 2.4.2 部署 nginx 服务
 (1) 安装依赖，添加搜权用户以及目录结构
+
 	# yum -y install gcc gcc-c++ unzip subversion \
 	zlib-devel openssl-devel make libtool autoconf wget lrzsz
 	# groupadd ebsig && useraad -g ebsig wanson -d /ebsig
@@ -304,6 +305,7 @@
 	# ln -s /ebsig/inonesoft /usr/local/inonesoft
 
 (2) 编译安装 nginx ，这里openresty是nginx+lua的结合体
+
 	# rz
 	# tr zxf openresty-1.9.7.5.tar.gz
 	# tar zxf cd nginx-1;
@@ -319,40 +321,56 @@
 	# make && make install
 
 (3) 配置测试lua
+
 	# grep -A 2 'lua' /ebsig/services/etc/nginx/nginx.conf
 	location /lua {
 	    content_by_lua 'ngx.say("Hello, Lua!")';
 	}
+
 (4) 测试通过，启动服务
+
 	#  /usr/local/inonesoft/nginx/nginx/sbin/nginx -t
 	nginx: the configuration file /ebsig/services/etc/nginx/nginx.conf syntax is ok
 	nginx: configuration file /ebsig/services/etc/nginx/nginx.conf test is successful
 	# /usr/local/inonesoft/nginx/nginx/sbin/nginx
 	# ss -tnl | egrep '\b80\b'
 	LISTEN     0      128          *:80                       *:*  
+
 (5) 测试访问ngixn调用lua模块成功，exit退出服务
+
 	# curl localhost/lua
 	Hello, Lua!
 	# exit
 
 ### 2.4.3 镜像快照
 (1) 查看docker自动创建的最近一次快照，确认是centos7部署的那一次
+
 	# docker ps -a | head -n 2
 	CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS               NAMES
 	7896b6d4692a        centos:centos7      "/bin/bash"              25 minutes ago      Exited (0) About a minute ago                       adoring_payne
+
 (2) 使用 -q 只显示快照id
+
 	#  docker ps -a -q | head -n 1
 	7896b6d4692a
+
 (3) 导出快照
+
 	# docker export -o api.tar 7896b6d4692a
+
 (4) 使用快照文件导入到 images 列表
+
 	# cat api.tar | docker import - test:api
 	sha256:3134ea1f986d925eabe868d17b7071efd4097787127ae26eef367d9e6ec0d4c9
+
 (5) 查看api镜像是否导入成功
+
 	# docker images test:api
 	REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
 	test                api                 3134ea1f986d        48 seconds ago      653.5 MB
+
 (6) 运行测试
+
 	# docker run -it test:api /bin/bash
 	[root@6411972be6fc /]#  /usr/local/inonesoft/nginx/nginx/sbin/nginx -v
 	nginx version: openresty/1.9.7.5
