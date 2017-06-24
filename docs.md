@@ -1,8 +1,8 @@
 # Docker使用指南(1) -- 镜像制作 
 
-1. 简介
-	1 docker用途
-	2 docker的构成
+1. 1. 简介
+1. 	1.1 docker用途
+1. 	1.2 docker的构成
 2. 使用说明
 	2.1 docker安装
 	2.2 核心组件
